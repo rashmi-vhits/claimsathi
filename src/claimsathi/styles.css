@@ -1,0 +1,25 @@
+:root { --paper:#f3f5f7; --sheet:#fff; --ink:#18222f; --soft:#526071; --line:#cbd3dc; --you:#0a6b52; --them:#a23a1f; --rule:#2d3f8f; --main:var(--you); }
+* { box-sizing:border-box; } [hidden] { display:none !important; }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 "Noto Sans","Noto Sans Devanagari",system-ui,sans-serif; }
+main,.top,footer { max-width:1080px; margin:0 auto; padding:0 20px; }
+.top { display:flex; justify-content:space-between; align-items:center; padding-top:18px; } .brand { font-weight:750; font-size:20px; color:var(--main); text-decoration:none; }
+h1 { font-size:clamp(32px,5.2vw,54px); line-height:1.1; letter-spacing:-.02em; max-width:16ch; margin:44px 0 14px; text-wrap:balance; } html[lang=hi] h1 { line-height:1.3; letter-spacing:0; }
+h2 { font-size:23px; line-height:1.3; margin:0 0 8px; } h3 { font-size:18px; margin:0 0 4px; } .hero p { max-width:62ch; font-size:19px; margin:0 0 36px; }
+a { color:var(--rule); } .help { color:var(--soft); font-size:15px; margin:4px 0 12px; }
+button { font:inherit; font-weight:650; background:var(--main); color:#fff; border:1px solid var(--main); border-radius:6px; padding:9px 18px; cursor:pointer; } button:disabled { opacity:.55; cursor:wait; }
+button.plain,#lang { background:transparent; color:var(--ink); border-color:var(--line); } :focus-visible { outline:3px solid #e0a100; outline-offset:2px; }
+input,select,textarea { font:inherit; color:inherit; background:var(--sheet); border:1px solid #8794a3; border-radius:6px; padding:8px 10px; width:100%; }
+footer { margin-top:64px; padding-bottom:36px; color:var(--soft); font-size:15px; }
+.desk { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:36px; align-items:start; }
+#letter,#complaint { font:15px/1.6 ui-monospace,"Noto Sans Mono","Noto Sans Devanagari",monospace; background:#fffef8; padding:18px; resize:vertical; }
+.try { margin:0 0 6px; } #samples { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; } .sample { background:transparent; color:var(--you); font-weight:550; font-size:15px; padding:6px 12px; }
+#facts { display:grid; gap:12px; } #facts label span { display:block; font-size:15px; margin-bottom:3px; } #facts .check { display:flex; gap:10px; align-items:center; } .check input { width:20px; height:20px; flex:none; } #facts .check span { margin:0; }
+#status { min-height:1.6em; font-weight:600; } #verdict { font-size:clamp(24px,3.4vw,34px); font-weight:750; line-height:1.3; margin:0; } #verdict[data-verdict=strong] { color:var(--you); } #verdict[data-verdict=weak] { color:var(--them); } #verdict[data-verdict=needs_information] { color:var(--rule); }
+#rounds { list-style:none; padding:0; margin:24px 0; display:grid; gap:32px; } .round { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.turn { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:14px 18px; } .turn p { margin:4px 0; } .who { font-weight:700; font-size:15px; } .you .who { color:var(--you); } .insurer .who { color:var(--them); } .ruling .who { color:var(--rule); }
+.insurer { margin-top:18px; } .ruling { grid-column:1/-1; background:#e9edf8; border-color:#b9c4e6; } .ruling .who { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; } .side { color:var(--ink); } [data-side=patient] .side { color:var(--you); } [data-side=insurer] .side { color:var(--them); }
+.ruling blockquote { margin:10px 0; font-family:Georgia,"Noto Serif",serif; font-size:16px; color:#2b3648; } .ruling a { font-size:15px; } .quiet { color:var(--soft); } .tag { font-size:14px; font-weight:650; color:var(--them); }
+#notes:empty { display:none; } .next { border-top:2px solid var(--ink); padding-top:18px; } .next p { max-width:65ch; margin:0 0 14px; } #complaint-panel { margin-top:44px; } #copy { margin-top:10px; }
+#consent { border:1px solid var(--line); border-radius:10px; max-width:560px; padding:26px; color:var(--ink); } #consent::backdrop { background:rgb(24 34 47 / .55); } #consent li { margin-bottom:8px; overflow-wrap:anywhere; } #consent button { margin-right:8px; }
+@media (max-width:760px) { .desk,.round { grid-template-columns:minmax(0,1fr); } .insurer { margin-top:0; } h1 { margin-top:28px; } }
+#verdict:focus,#consent-title:focus { outline:none; }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClaimSathi: challenge a rejected health insurance claim</title>
+  <meta name="description" content="Agents on three websites argue your rejected Indian health insurance claim, with the official rule behind every point.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top"><a class="brand" href="./">ClaimSathi</a><button id="lang" type="button">हिन्दी</button></header>
+  <main>
+    <section class="hero"><h1 data-w="tagline"></h1><p data-w="intro"></p></section>
+    <div class="desk">
+      <section class="letter-panel" aria-labelledby="letter-title">
+        <h2 id="letter-title" data-w="letterTitle"></h2>
+        <p class="try" data-w="try"></p><div id="samples"></div>
+        <textarea id="letter" rows="15" maxlength="20000" aria-labelledby="letter-title" aria-describedby="letter-help"></textarea>
+        <p id="letter-help" class="help" data-w="letterHelp"></p>
+        <button id="read" type="button" data-w="read"></button>
+      </section>
+      <section id="facts-panel" aria-labelledby="facts-title" hidden>
+        <h2 id="facts-title" data-w="factsTitle"></h2><p class="help" data-w="factsHelp"></p>
+        <form id="facts">
+          <label><span data-w="ground"></span><select id="ground"></select></label>
+          <label><span data-w="months"></span><input id="months" type="number" min="0" max="1200" step="1"></label>
+          <label id="wait-field"><span data-w="wait"></span><input id="wait" type="number" min="0" max="120" step="1"></label>
+          <label><span data-w="date"></span><input id="date" type="date"></label>
+          <label><span data-w="clauseQ"></span><select id="clause"><option value="yes" data-w="yes"></option><option value="no" data-w="no"></option><option value="unsure" data-w="unsure"></option></select></label>
+          <label><span data-w="stage"></span><select id="stage"></select></label>
+          <label id="stage-date-field" hidden><span data-w="stageDate"></span><input id="stageDate" type="date"></label>
+          <label class="check"><input id="fraud" type="checkbox"><span data-w="fraudQ"></span></label>
+          <label class="check"><input id="increased" type="checkbox"><span data-w="increaseQ"></span></label>
+          <button id="start" type="submit" data-w="start"></button>
+        </form>
+      </section>
+    </div>
+    <p id="status" role="status"></p>
+    <section id="hearing-panel" aria-labelledby="hearing-title" hidden>
+      <h2 id="hearing-title" data-w="hearingTitle"></h2>
+      <p id="verdict" tabindex="-1"></p><p class="help" data-w="verdictNote"></p>
+      <ol id="rounds"></ol><ul id="notes"></ul>
+      <div class="next"><h3 data-w="next"></h3><p id="next-text"></p><button id="write" type="button" data-w="write"></button></div>
+    </section>
+    <section id="complaint-panel" aria-labelledby="complaint-title" hidden>
+      <h2 id="complaint-title" data-w="complaintTitle"></h2><p class="help" data-w="complaintHelp"></p>
+      <textarea id="complaint" rows="24" lang="en" aria-labelledby="complaint-title"></textarea><button id="copy" type="button" data-w="copy"></button>
+    </section>
+    <!--ASSISTANT-->
+  </main>
+  <footer><p>Nakli Bima is a made-up insurer. ClaimSathi is not connected to IRDAI, the Insurance Ombudsman or any insurer.</p>
+  <p>The other two sites: <a href="__INSURER__/">Nakli Bima</a>, <a id="rules-link" href="__RULES__/">Claim Rules Desk</a>.</p></footer>
+  <dialog id="consent" aria-labelledby="consent-title"><form method="dialog"><h2 id="consent-title" tabindex="-1" autofocus data-w="consentTitle"></h2><ul id="consent-list"></ul><p data-w="consentNever"></p>
+    <button value="allow" data-w="allow"></button><button value="decline" class="plain" data-w="decline"></button></form></dialog>
+</body>
+</html>
